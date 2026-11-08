@@ -36,6 +36,8 @@ Please note that updating to 2.0.13 will clear the search index and require a **
 
 Also please note that the REST, GraphQL, replication and "Simple" service APIs are now disabled by default. If you are using any of these service interfaces you must set the relevant option in `app.conf`: `graphql_services_enabled`, `simple_services_enabled`, `replication_services_enabled` and/or `rest_services_enabled`.
 
+Also please note that the REST, GraphQL, replication and "Simple" service APIs are now disabled by default. If you are using any of these service interfaces you must set the relevant option in `app.conf`: `graphql_services_enabled`, `simple_services_enabled`, `replication_services_enabled` and/or `rest_services_enabled`.
+
 
 ### What's New in 2.0
 
