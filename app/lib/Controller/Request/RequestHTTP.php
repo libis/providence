@@ -850,8 +850,6 @@ class RequestHTTP extends Request {
      */	
 	public function doAuthentication($pa_options) {	
 		global $AUTH_CURRENT_USER_ID;
-		
-		$redirect_after_login = null;
 
 		$vs_app_name = $this->config->get("app_name");
 		$vs_auth_login_url = $this->getBaseUrlPath().'/'.$this->getScriptName().'/'.$this->config->get("auth_login_path");

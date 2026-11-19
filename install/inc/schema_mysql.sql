@@ -7948,6 +7948,11 @@ create table ca_persistent_cache (
 
 
 /*==========================================================================*/
+<<<<<<< HEAD
+=======
+/* Two-factor authentication. Secrets are encrypted at rest; recovery codes are hashed. */
+/* No BaseModel classes on purpose, so this data never ends up in the change log, search or exports */
+>>>>>>> 00287a2b3 (Add two-factor authentication login step)
 create table ca_user_mfa (
    mfa_id                         int unsigned                   not null AUTO_INCREMENT,
    user_id                        int unsigned                   not null,
@@ -7963,8 +7968,11 @@ create table ca_user_mfa (
       references ca_users (user_id) on delete restrict on update restrict
 ) engine=innodb CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 
+<<<<<<< HEAD
 
 /*==========================================================================*/
+=======
+>>>>>>> 00287a2b3 (Add two-factor authentication login step)
 create table ca_user_mfa_recovery_codes (
    code_id                        int unsigned                   not null AUTO_INCREMENT,
    user_id                        int unsigned                   not null,
@@ -7977,6 +7985,7 @@ create table ca_user_mfa_recovery_codes (
       references ca_users (user_id) on delete restrict on update restrict
 ) engine=innodb CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 
+<<<<<<< HEAD
 
 /*==========================================================================*/
 create table ca_user_mfa_devices (
@@ -8036,6 +8045,8 @@ create table ca_user_api_keys (
 ) engine=innodb CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 
 
+=======
+>>>>>>> 00287a2b3 (Add two-factor authentication login step)
 /*==========================================================================*/
 create table if not exists ca_ip_bans (
    ban_id                    int unsigned                   not null AUTO_INCREMENT,
@@ -8137,4 +8148,8 @@ create table ca_schema_updates (
 ) engine=innodb CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 
 /* Indicate up to what migration this schema definition covers */
+<<<<<<< HEAD
 INSERT IGNORE INTO ca_schema_updates (version_num, modifier, datetime, schema_name) VALUES (218, 0, unix_timestamp(), 'CORE');
+=======
+INSERT IGNORE INTO ca_schema_updates (version_num, modifier, datetime, schema_name) VALUES (217, 0, unix_timestamp(), 'CORE');
+>>>>>>> 00287a2b3 (Add two-factor authentication login step)

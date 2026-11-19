@@ -151,6 +151,7 @@ class UserMFATest extends TestCase {
 		$this->assertEquals(UserMFA::RESULT_RATE_LIMITED, UserMFA::verify($user_id, $good), 'Valid codes should be rejected once the limit is reached');
 	}
 	# -------------------------------------------------------
+<<<<<<< HEAD
 	public function testEmailCodes() {
 		$user_id = (int)$this->user->getPrimaryKey();
 		$this->setUpTOTP();
@@ -190,6 +191,8 @@ class UserMFATest extends TestCase {
 		$this->assertFalse(UserMFA::hasUsableEmail($this->user));
 	}
 	# -------------------------------------------------------
+=======
+>>>>>>> 00287a2b3 (Add two-factor authentication login step)
 	public function testDisable() {
 		$user_id = (int)$this->user->getPrimaryKey();
 		$this->setUpTOTP();
