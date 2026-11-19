@@ -54,12 +54,6 @@ class AuthController extends ActionController {
 		}
 		// Starting over abandons any login waiting for two-factor authentication
 		$this->request->cancelPendingMFALogin();
-<<<<<<< HEAD
-=======
-
-		// Redirect to the default action
-		$vs_redirect = $this->_getRedirectUrl();
->>>>>>> 00287a2b3 (Add two-factor authentication login step)
 
 		// Redirect to the default action
 		$redirect = $this->_getRedirectUrl();
@@ -89,11 +83,7 @@ class AuthController extends ActionController {
 			}
 			$this->render('login_html.php');
 		} else {
-<<<<<<< HEAD
 			$this->_loginSucceeded($redirect_url);
-=======
-			$this->_loginSucceeded($vs_redirect_url);
->>>>>>> 00287a2b3 (Add two-factor authentication login step)
 		}
 	}
 	# -------------------------------------------------------
@@ -102,11 +92,7 @@ class AuthController extends ActionController {
 	 */
 	public function Verify() {
 		global $g_ui_locale;
-<<<<<<< HEAD
 		if (!($pending = $this->request->getPendingMFALogin())) {
-=======
-		if (!$this->request->getPendingMFALogin()) {
->>>>>>> 00287a2b3 (Add two-factor authentication login step)
 			$this->notification->addNotification(_t("Your login has expired. Please log in again."), __NOTIFICATION_TYPE_ERROR__);
 			$this->view->setVar('notifications', $this->notification->getNotifications());
 			$this->Login();
@@ -115,10 +101,7 @@ class AuthController extends ActionController {
 		if (isset($_COOKIE['CA_'.__CA_APP_NAME__.'_ui_locale'])) {
 			if(!initializeLocale($_COOKIE['CA_'.__CA_APP_NAME__.'_ui_locale'])) die("Error loading locale ".$g_ui_locale);
 		}
-<<<<<<< HEAD
 		$this->view->setVar('can_email_code', UserMFA::emailFallbackEnabled() && UserMFA::hasUsableEmail(new ca_users((int)$pending['user_id'])));
-=======
->>>>>>> 00287a2b3 (Add two-factor authentication login step)
 		$this->view->setVar('notifications', $this->notification->getNotifications());
 		$this->render('login_verify_html.php');
 	}
@@ -155,7 +138,6 @@ class AuthController extends ActionController {
 	}
 	# -------------------------------------------------------
 	/**
-<<<<<<< HEAD
 	 * Email a code to user waiting to log in, when they don't have their authenticator app
 	 */
 	public function SendCode() {
@@ -182,8 +164,6 @@ class AuthController extends ActionController {
 	}
 	# -------------------------------------------------------
 	/**
-=======
->>>>>>> 00287a2b3 (Add two-factor authentication login step)
 	 * Set up UI for newly logged in user and show welcome page or redirect
 	 *
 	 * @param string|null $redirect_url
@@ -209,12 +189,9 @@ class AuthController extends ActionController {
 		$this->render('welcome_html.php');
 	}
 	# -------------------------------------------------------
-<<<<<<< HEAD
 	/**
 	 *
 	 */
-=======
->>>>>>> 00287a2b3 (Add two-factor authentication login step)
 	public function Welcome() {
 		AppNavigation::clearMenuBarCache($this->request);	// clear menu bar cache on welcome (stealth debugging tool)
 		

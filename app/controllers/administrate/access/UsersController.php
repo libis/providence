@@ -255,7 +255,11 @@ class UsersController extends ActionController {
 	}
 	# -------------------------------------------------------
 	/**
+<<<<<<< HEAD
 	 * Disable two-factor authentication for a user who has lost access to their authenticator app and recovery codes
+=======
+	 * Turn off two-factor authentication for a user who has lost access to their authenticator app and recovery codes
+>>>>>>> bfb8544 (Add two-factor authentication setup, email fallback and resets)
 	 */
 	public function ResetMFA() {
 		$t_user = $this->getUserObject();
@@ -265,10 +269,17 @@ class UsersController extends ActionController {
 		}
 		if ((strtoupper((string)$this->request->getRequestMethod()) === 'POST') && $this->request->getParameter('confirm', pInteger)) {
 			if (caValidateCSRFToken($this->request, null, ['notifications' => $this->notification])) {
+<<<<<<< HEAD
 				if (UserMFA::disable($user_id, ['reason' => _t('Disabled by administrator %1', $this->request->user->get('user_name'))])) {
 					$this->notification->addNotification(_t("Two-factor authentication was disabled for %1", $t_user->get('user_name')), __NOTIFICATION_TYPE_INFO__);
 				} else {
 					$this->notification->addNotification(_t("Could not disable two-factor authentication"), __NOTIFICATION_TYPE_ERROR__);
+=======
+				if (UserMFA::disable($user_id, ['reason' => _t('reset by administrator %1', $this->request->user->get('user_name'))])) {
+					$this->notification->addNotification(_t("Two-factor authentication was turned off for %1", $t_user->get('user_name')), __NOTIFICATION_TYPE_INFO__);
+				} else {
+					$this->notification->addNotification(_t("Could not reset two-factor authentication"), __NOTIFICATION_TYPE_ERROR__);
+>>>>>>> bfb8544 (Add two-factor authentication setup, email fallback and resets)
 				}
 			}
 			$this->redirect(caNavUrl($this->request, 'administrate/access', 'Users', 'Edit', ['user_id' => $user_id]));
@@ -277,9 +288,12 @@ class UsersController extends ActionController {
 		$this->render('user_reset_mfa_html.php');
 	}
 	# -------------------------------------------------------
+<<<<<<< HEAD
 	/**
 	 *
 	 */
+=======
+>>>>>>> bfb8544 (Add two-factor authentication setup, email fallback and resets)
 	public function Delete() {
 		$t_user = $this->getUserObject();
 		if ($this->request->getParameter('confirm', pInteger)) {

@@ -50,12 +50,9 @@ class UserMFA {
 	// Recovery code characters. Easily confused characters (0/O, 1/I/L) are left out.
 	const RECOVERY_CODE_ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
 	const RECOVERY_CODE_LENGTH = 10;
-<<<<<<< HEAD
 
 	// Emailed codes are longer than authenticator app codes so the two can be told apart
 	const EMAIL_CODE_LENGTH = 8;
-=======
->>>>>>> 00287a2b3 (Add two-factor authentication login step)
 	# -------------------------------------------------------
 	/**
 	 * Is two-factor authentication turned on in authentication.conf?
@@ -95,7 +92,6 @@ class UserMFA {
 		return $qr && $qr->nextRow();
 	}
 	# -------------------------------------------------------
-<<<<<<< HEAD
 	/**
 	 * Return summary of user's two-factor authentication settings
 	 *
@@ -136,8 +132,6 @@ class UserMFA {
 		return (bool)filter_var($email, FILTER_VALIDATE_EMAIL) && !preg_match('!@unknown\.org$!i', $email);	// placeholder set for users created by auth adapters
 	}
 	# -------------------------------------------------------
-=======
->>>>>>> 00287a2b3 (Add two-factor authentication login step)
 	# Setup
 	# -------------------------------------------------------
 	/**
@@ -206,7 +200,6 @@ class UserMFA {
 	}
 	# -------------------------------------------------------
 	/**
-<<<<<<< HEAD
 	 * Return secret for authenticator app setup that has been started but not yet confirmed
 	 *
 	 * @param int $user_id
@@ -238,8 +231,6 @@ class UserMFA {
 	}
 	# -------------------------------------------------------
 	/**
-=======
->>>>>>> 00287a2b3 (Add two-factor authentication login step)
 	 * Turn off two-factor authentication for user, removing their authenticator app secret and recovery codes
 	 *
 	 * @param int $user_id
@@ -256,10 +247,7 @@ class UserMFA {
 
 		if($ok) {
 			self::clearFailures($user_id);
-<<<<<<< HEAD
 			PersistentCache::delete("user:{$user_id}", 'MFAEmailCodes');
-=======
->>>>>>> 00287a2b3 (Add two-factor authentication login step)
 			if($was_enabled) {
 				$reason = caGetOption('reason', $options, null);
 				self::log('MFA', $user_id, _t('Two-factor authentication turned off').($reason ? " ({$reason})" : ''));
@@ -335,12 +323,9 @@ class UserMFA {
 		if(preg_match('!^[0-9]{'.TOTP::DIGITS.'}$!', $normalized)) {
 			$ok = self::verifyTOTP($user_id, $normalized);
 			$method = _t('authenticator app');
-<<<<<<< HEAD
 		} elseif(preg_match('!^[0-9]{'.self::EMAIL_CODE_LENGTH.'}$!', $normalized)) {
 			$ok = self::verifyEmailCode($user_id, $normalized);
 			$method = _t('emailed code');
-=======
->>>>>>> 00287a2b3 (Add two-factor authentication login step)
 		} elseif(strlen($normalized) === self::RECOVERY_CODE_LENGTH) {
 			$ok = self::verifyRecoveryCode($user_id, $normalized);
 			$method = _t('recovery code');
@@ -405,7 +390,6 @@ class UserMFA {
 		return false;
 	}
 	# -------------------------------------------------------
-<<<<<<< HEAD
 	# Emailed codes
 	# -------------------------------------------------------
 	/**
@@ -510,8 +494,6 @@ class UserMFA {
 		return ($lifetime > 0) ? $lifetime : 600;
 	}
 	# -------------------------------------------------------
-=======
->>>>>>> 00287a2b3 (Add two-factor authentication login step)
 	# Rate limiting
 	# -------------------------------------------------------
 	/**

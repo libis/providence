@@ -98,11 +98,7 @@ try {
 	//
 	// Don't try to authenticate when doing a login attempt or trying to access the 'forgot password' feature
 	//
-<<<<<<< HEAD
 	if ((AuthenticationManager::supports(__CA_AUTH_ADAPTER_FEATURE_USE_ADAPTER_LOGIN_FORM__) && !preg_match("/^[\/]{0,1}system\/auth\/callback/", strtolower($req->getPathInfo()))) || !preg_match("/^[\/]{0,1}system\/auth\/(dologin|login|doverify|verify|sendcode|forgot|requestpassword|initreset|doreset|callback)/", strtolower($req->getPathInfo()))) {
-=======
-	if ((AuthenticationManager::supports(__CA_AUTH_ADAPTER_FEATURE_USE_ADAPTER_LOGIN_FORM__) && !preg_match("/^[\/]{0,1}system\/auth\/callback/", strtolower($req->getPathInfo()))) || !preg_match("/^[\/]{0,1}system\/auth\/(dologin|login|doverify|verify|forgot|requestpassword|initreset|doreset|callback)/", strtolower($req->getPathInfo()))) {
->>>>>>> 00287a2b3 (Add two-factor authentication login step)
 		$vb_auth_success = $req->doAuthentication(array('noPublicUsers' => true));
 
 		if(!$vb_auth_success) {

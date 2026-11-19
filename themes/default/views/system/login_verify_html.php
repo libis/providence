@@ -25,11 +25,7 @@
  *
  * ----------------------------------------------------------------------
  */
-<<<<<<< HEAD
 AppController::getInstance()->removeAllPlugins();
-=======
-  AppController::getInstance()->removeAllPlugins();
->>>>>>> 00287a2b3 (Add two-factor authentication login step)
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -65,7 +61,6 @@ AppController::getInstance()->removeAllPlugins();
 				</div><!-- end  systemTitle -->
 				<div id="loginForm">
 					<?= caFormTag($this->request, 'DoVerify', 'verify'); ?>
-<<<<<<< HEAD
 						<div class="loginFormElement"><?= _t("Enter the code from your authenticator app"); ?>:<br/>
 							<input id="mfaCode" type="text" name="code" size="25" autocomplete="one-time-code" inputmode="numeric" placeholder="<?= htmlspecialchars(_t('Authenticator code')); ?>"/>
 						</div>
@@ -85,16 +80,6 @@ AppController::getInstance()->removeAllPlugins();
 <?php } ?>
 						<?= caNavLink($this->request, caNavIcon(__CA_NAV_ICON_CANCEL__, '12px').' '._t("Cancel"), '', 'system/auth', 'login', ''); ?>
 					</div>
-=======
-						<div class="loginFormElement"><?= _t("Enter the 6-digit code from your authenticator app"); ?>:<br/>
-							<input id="mfaCode" type="text" name="code" size="25" autocomplete="one-time-code" inputmode="numeric" />
-						</div>
-						<div class="loginFormElement" style="font-size: 11px;"><?= _t("No access to your app? Enter one of your recovery codes instead."); ?></div>
-						<input name="local" type="hidden" value="<?= (bool)($_REQUEST['local'] ?? null) ? 1 : 0; ?>" />
-						<div class="loginSubmitButton"><?= caFormSubmitButton($this->request, __CA_NAV_ICON_LOGIN__, _t("Verify"), "verify", array('icon_position' => __CA_NAV_ICON_ICON_POS_RIGHT__)); ?></div>
-					</form>
-					<div id="forgotLink"><?= caNavLink($this->request, _t("Cancel"), 'forgotLink', 'system/auth', 'login', ''); ?></div>
->>>>>>> 00287a2b3 (Add two-factor authentication login step)
 				</div><!-- end loginForm -->
 			</div><!-- end loginBox -->
 		</div><!-- end center -->
