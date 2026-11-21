@@ -97,11 +97,7 @@ $available = $this->getVar('available');
 		);
 ?>
 		<h1><?= _t("Preferences").": "._t("Two-factor authentication"); ?></h1>
-<<<<<<< HEAD
 		<p class="mfaStatus"><?= _t("Two-factor authentication is <strong>ON</strong> (since %1). When you log in with your password, you will also be asked for a code from your authenticator app.", caGetLocalizedDate($status['enabled_on'], ['dateFormat' => 'delimited', 'timeOmit' => true])); ?></p>
-=======
-		<p class="mfaStatus"><?= _t("Two-factor authentication is <strong>on</strong> (since %1). When you log in with your password, you will also be asked for a code from your authenticator app.", caGetLocalizedDate($status['enabled_on'], ['dateFormat' => 'delimited', 'timeOmit' => true])); ?></p>
->>>>>>> d40ad85ec (Clean up preferences ui)
 <?php
 		if ($status['recovery_codes'] < 3) {
 ?>
