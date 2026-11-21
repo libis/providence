@@ -256,10 +256,14 @@ class UsersController extends ActionController {
 	# -------------------------------------------------------
 	/**
 <<<<<<< HEAD
+<<<<<<< HEAD
 	 * Disable two-factor authentication for a user who has lost access to their authenticator app and recovery codes
 =======
 	 * Turn off two-factor authentication for a user who has lost access to their authenticator app and recovery codes
 >>>>>>> bfb8544 (Add two-factor authentication setup, email fallback and resets)
+=======
+	 * Disable two-factor authentication for a user who has lost access to their authenticator app and recovery codes
+>>>>>>> dfd3637 (Clean up UI for 2FA disable)
 	 */
 	public function ResetMFA() {
 		$t_user = $this->getUserObject();
@@ -269,6 +273,7 @@ class UsersController extends ActionController {
 		}
 		if ((strtoupper((string)$this->request->getRequestMethod()) === 'POST') && $this->request->getParameter('confirm', pInteger)) {
 			if (caValidateCSRFToken($this->request, null, ['notifications' => $this->notification])) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 				if (UserMFA::disable($user_id, ['reason' => _t('Disabled by administrator %1', $this->request->user->get('user_name'))])) {
 					$this->notification->addNotification(_t("Two-factor authentication was disabled for %1", $t_user->get('user_name')), __NOTIFICATION_TYPE_INFO__);
@@ -280,6 +285,12 @@ class UsersController extends ActionController {
 				} else {
 					$this->notification->addNotification(_t("Could not reset two-factor authentication"), __NOTIFICATION_TYPE_ERROR__);
 >>>>>>> bfb8544 (Add two-factor authentication setup, email fallback and resets)
+=======
+				if (UserMFA::disable($user_id, ['reason' => _t('Disabled by administrator %1', $this->request->user->get('user_name'))])) {
+					$this->notification->addNotification(_t("Two-factor authentication was disabled for %1", $t_user->get('user_name')), __NOTIFICATION_TYPE_INFO__);
+				} else {
+					$this->notification->addNotification(_t("Could not disable two-factor authentication"), __NOTIFICATION_TYPE_ERROR__);
+>>>>>>> dfd3637 (Clean up UI for 2FA disable)
 				}
 			}
 			$this->redirect(caNavUrl($this->request, 'administrate/access', 'Users', 'Edit', ['user_id' => $user_id]));
@@ -289,11 +300,17 @@ class UsersController extends ActionController {
 	}
 	# -------------------------------------------------------
 <<<<<<< HEAD
+<<<<<<< HEAD
 	/**
 	 *
 	 */
 =======
 >>>>>>> bfb8544 (Add two-factor authentication setup, email fallback and resets)
+=======
+	/**
+	 *
+	 */
+>>>>>>> dfd3637 (Clean up UI for 2FA disable)
 	public function Delete() {
 		$t_user = $this->getUserObject();
 		if ($this->request->getParameter('confirm', pInteger)) {
